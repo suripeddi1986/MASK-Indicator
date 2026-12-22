@@ -1,0 +1,48 @@
+//@version=6
+indicator("MASK Indicator v2.0 [Meenakshi-Aparna-Suripeddi-Koundinya]", shorttitle="MASK", overlay=false)
+
+// ===== INPUTS =====
+fast_days = input.int(1, title="Meenakshi (Fast) — DAYS", minval=1)
+med_days = input.int(5, title="Aparna (Medium) — DAYS", minval=1)
+slow_days = input.int(20, title="Koundinya (Slow) — DAYS", minval=1)
+atr_len = input.int(14, title="Volatility Period", minval=1)
+session_seconds = input.int(22500, title="Session length (seconds)", minval=60)
+
+// Wave expansion for better visibility on 0-10 scale
+wave_strength = input.float(4.0, title="Wave Sensitivity (Higher = Wider Swings)", minval=1.0, maxval=10.0, step=0.5)
+show_vol = input.bool(false, "Show Volatility Histogram (optional)")
+line_w = input.int(3, "Line Thickness", minval=1, maxval=5)
+
+// ===== AUTO TIMEFRAME CONVERSION =====
+tf_sec = timeframe.in_seconds()
+barsPerDay = tf_sec >= 86400 ? 1 : math.max(1, math.round(session_seconds / tf_sec))
+fast_len = math.max(1, math.round(fast_days * barsPerDay))
+med_len = math.max(1, math.round(med_days * barsPerDay))
+slow_len = math.max(1, math.round(slow_days * barsPerDay))
+
+// ===== CORE FORMULA =====
+bar_range = high - low
+ratio = (close - open) / (bar_range + 0.0001)
+mask_val = ((ratio + 1) / 2) * 10
+
+// ===== SMOOTHING (Alligator Style) =====
+raw_green = ta.rma(mask_val, fast_len)
+raw_red = ta.rma(mask_val, med_len)
+raw_blue = ta.rma(mask_val, slow_len)
+
+// ===== WAVE AMPLIFICATION (Keeps lines visible on 0-10 scale) =====
+green_line = math.max(0.0, math.min(10.0, 5.0 + (raw_green - 5.0) * wave_strength))
+red_line = math.max(0.0, math.min(10.0, 5.0 + (raw_red - 5.0) * wave_strength))
+blue_line = math.max(0.0, math.min(10.0, 5.0 + (raw_blue - 5.0) * wave_strength))
+
+// ===== VOLATILITY =====
+current_range = high - low
+avg_range = ta.sma(current_range, atr_len)
+volatility_score = math.min((current_range / (avg_range + 0.0001)) * 3, 10)
+
+// ===== PLOTTING =====
+hline(5.0, "Neutral (5.0)", color=color.gray, linestyle=hline.style_dashed)
+plot(green_line, "Meenakshi (Fast)", color=color.green, linewidth=line_w)
+plot(red_line, "Aparna (Medium)", color=color.red, linewidth=line_w)
+plot(blue_line, "Koundinya (Slow)", color=color.blue, linewidth=line_w)
+plot(show_vol ? volatility_score : na, "Volatility", color=color.new(color.gray, 60), style=plot.style_histogram)
