@@ -17,6 +17,21 @@ market momentum, trends, and volatility.
 The indicator uses a normalized 0–10 scale,
 where 5 represents the neutral level.
 
+## MASK™ Indicator on NIFTY 50
+
+![MASK Indicator on NIFTY 50](MASK_NIFTY50_15min.jpg)
+
+**Chart:** NIFTY 50 | 15-Minute Timeframe
+
+**Indicator:** MASK™ Pine Script Version 6
+
+**Concept & Design:** Suripeddi Koundinya
+
+**Charting Platform:** TradingView
+
+*MASK™ is independently developed and is not
+affiliated with or endorsed by TradingView.*
+
 ## Indicator Components
 
 - Meenakshi (Green): Fast momentum line
