@@ -42,6 +42,23 @@ from QWEN AI.
 
 Platform used for testing: TradingView.
 
+## Download MASK™ Indicator (Pine Script v6)
+
+📥 **[View and Download MASK™ Pine Script Version 6](MASK_Indicator_v6.pine)**
+
+### How to Install MASK™ on TradingView
+
+1. Open [TradingView](https://www.tradingview.com/).
+2. Open any candlestick chart.
+3. Select **Pine Editor**.
+4. Copy the MASK™ Pine Script from GitHub.
+5. Paste the code into Pine Editor.
+6. Click **Save**.
+7. Select **Add to chart**.
+
+MASK™ will appear in a separate indicator panel below
+the candlestick chart.
+
 ## Project Status
 
 MASK™ is currently undergoing development,
