@@ -1,3 +1,13 @@
+<p align="center">
+  <img src="MASK%20Indicator%20Logo.jpg" alt="MASK Indicator Logo" width="350">
+</p>
+
+<h1 align="center">MASK™ Indicator</h1>
+
+<p align="center">
+  Momentum | Trend | Volatility
+</p>
+
 ## About MASK™
 
 MASK™ (Meenakshi, Aparna, Suripeddi, Koundinya) is a
